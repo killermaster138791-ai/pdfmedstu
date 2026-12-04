@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اپیدمیولوژی گوردیس | فصل ۱ و ۲</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --sidebar: #0f172a;
+      --sidebar-hover: #1e293b;
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --accent: #0d9488;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+      display: flex;
+      min-height: 100vh;
+    }
+    /* Sidebar */
+    .sidebar {
+      width: 290px;
+      background: var(--sidebar);
+      color: #f1f5f9;
+      padding: 20px 14px;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      overflow-y: auto;
+      z-index: 100;
+      transition: transform 0.3s ease;
+    }
+    .brand {
+      padding: 8px 10px 18px;
+      border-bottom: 1px solid #334155;
+      margin-bottom: 16px;
+    }
+    .brand h1 { font-size: 1.15rem; color: #38bdf8; }
+    .brand p { font-size: 0.78rem; color: #94a3b8; margin-top: 4px; }
+    .chapter-title {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      padding: 10px 10px 6px;
+      font-weight: 700;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+      transition: background 0.2s;
+      display: block;
+    }
+    .nav-btn:hover { background: var(--sidebar-hover); }
+    .nav-btn.active { background: var(--primary); color: #fff; font-weight: 600; }
+
+    /* Main Layout */
+    .main {
+      margin-right: 290px;
+      flex: 1;
+      padding: 24px 32px 80px;
+      max-width: 1020px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      margin-bottom: 24px;
+    }
+    .menu-toggle {
+      display: none;
+      background: var(--sidebar);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .hl-btn {
+      width: 26px; height: 26px; border-radius: 50%; border: 2px solid #cbd5e1;
+      cursor: pointer; transition: transform 0.15s;
+    }
+    .hl-btn:hover { transform: scale(1.15); }
+    .btn-sm {
+      background: #f1f5f9; border: 1px solid var(--border); color: var(--text);
+      padding: 5px 11px; border-radius: 8px; font-family: inherit; font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .btn-sm:hover { background: #e2e8f0; }
+
+    /* Content Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    h2 { font-size: 1.4rem; margin-bottom: 14px; color: #0f172a; }
+    h3 { font-size: 1.05rem; margin: 16px 0 8px; color: #1e3a8a; }
+    p { margin-bottom: 12px; text-align: justify; }
+    ul { padding-right: 20px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; }
+
+    .tutor-box {
+      background: #f0fdfa;
+      border-right: 4px solid var(--accent);
+      padding: 16px 18px;
+      border-radius: 8px;
+      margin-top: 16px;
+    }
+    .tutor-box strong { color: #0f766e; display: block; margin-bottom: 6px; }
+
+    .diagram-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 18px 0;
+      text-align: center;
+    }
+    .diagram-box svg { max-width: 100%; height: auto; }
+    .diagram-caption { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: right;
+    }
+    th { background: #f1f5f9; }
+
+    /* Notes */
+    .notes-area {
+      width: 100%;
+      min-height: 110px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      resize: vertical;
+      margin-top: 8px;
+    }
+    .save-status { font-size: 0.78rem; color: var(--accent); margin-top: 6px; display: block; }
+
+    /* Quiz */
+    .quiz-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+      background: #fcfcfd;
+    }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: right;
+      padding: 9px 12px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .quiz-opt:hover { background: var(--primary-light); }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #166534; font-weight: 700; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+    .quiz-exp { font-size: 0.85rem; margin-top: 10px; color: #334155; display: none; }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .sidebar { transform: translateX(100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-right: 0; padding: 16px; }
+      .menu-toggle { display: inline-block; }
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <h1>اپیدمیولوژی گوردیس</h1>
+      <p>ویرایش ۶ | فصل ۱ و ۲ (ص ۱۸ تا ۵۹)</p>
+    </div>
+    <div id="navContainer"></div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰ فهرست فصل‌ها</button>
+      <div class="tools">
+        <span style="font-size:0.82rem; color:var(--muted);">هایلایت متن انتخاب‌شده:</span>
+        <button class="hl-btn" style="background:#fef08a;" title="زرد" onclick="highlightSelection('#fef08a')"></button>
+        <button class="hl-btn" style="background:#bbf7d0;" title="سبز" onclick="highlightSelection('#bbf7d0')"></button>
+        <button class="hl-btn" style="background:#fbcfe8;" title="صورتی" onclick="highlightSelection('#fbcfe8')"></button>
+        <button class="hl-btn" style="background:#bae6fd;" title="آبی" onclick="highlightSelection('#bae6fd')"></button>
+        <button class="btn-sm" onclick="clearHighlights()">پاک کردن هایلایت‌ها</button>
+      </div>
+    </div>
+
+    <div id="contentArea"></div>
+
+    <div class="card">
+      <h3>📝 یادداشت شخصی شما برای این بخش</h3>
+      <textarea id="noteInput" class="notes-area" placeholder="نکات مهم، خلاصه یا سوالات خود را اینجا بنویسید (خودکار در مرورگر ذخیره می‌شود)..."></textarea>
+      <span id="saveStatus" class="save-status"></span>
+    </div>
+  </main>
+
+  <script>
+    const lessons = [
+      {
+        id: 'ch1-1',
+        chapter: 'فصل ۱: مقدمه (صفحه ۱۸ تا ۳۶)',
+        title: '۱. تعریف و ۵ هدف اپیدمیولوژی',
+        pages: 'ص ۱۸ تا ۱۹',
+        body: `
+          <p><strong>اپیدمیولوژی</strong> مطالعه چگونگی توزیع بیماری در جمعیت‌ها و عوامل مؤثر یا تعیین‌کننده در این توزیع است. فرض اساسی این علم آن است که توزیع بیماری تصادفی نیست و حاصل تعامل عوامل ژنتیکی، محیطی، رفتاری و اجتماعی است.</p>
+          <h3>پنج هدف اصلی اپیدمیولوژی:</h3>
+          <ul>
+            <li><strong>۱. شناسایی علت (اتیولوژی) و عوامل خطرساز:</strong> یافتن علت بیماری برای طراحی برنامه‌های پیشگیری و واکسیناسیون.</li>
+            <li><strong>۲. تعیین گستردگی و بار بیماری در جامعه:</strong> برای برنامه‌ریزی امکانات و خدمات سلامتی.</li>
+            <li><strong>۳. مطالعه سیر طبیعی و پیش‌آگهی بیماری:</strong> شناخت شدت و بقای بیماری جهت مقایسه با درمان‌های جدید.</li>
+            <li><strong>۴. ارزیابی اقدامات پیشگیری، درمان و خدمات سلامتی:</strong> مثلاً بررسی اثربخشی غربالگری PSA در سرطان پروستات.</li>
+            <li><strong>۵. پایه‌ریزی سیاست‌ها و خط‌مشی‌های عمومی:</strong> تدوین قوانین محیطی، شغلی و بهداشتی.</li>
+          </ul>
+        `,
+        tutor: 'در امتحانات معمولاً بین «توزیع» (Distribution) و «تعیین‌کننده‌ها» (Determinants) و همچنین ترتیب ۵ هدف اپیدمیولوژی سوال طرح می‌شود. یادتان باشد هدف نهایی، مداخله برای کاهش ابتلا و مرگ‌ومیر است.'
+      },
+      {
+        id: 'ch1-2',
+        chapter: 'فصل ۱: مقدمه (صفحه ۱۸ تا ۳۶)',
+        title: '۲. گذار اپیدمیولوژیک و امید به زندگی',
+        pages: 'ص ۲۰ تا ۲۲',
+        body: `
+          <p>در سال ۱۹۰۰ میلادی، سه علت اصلی مرگ در آمریکا بیماری‌های عفونی (پنومونی و آنفلوانزا، سل، اسهال و انتریت) بودند. اما در سال ۲۰۱۴، بیماری‌های مزمن غیرمسری (بیماری‌های قلبی، سرطان و بیماری‌های مزمن تنفسی) بیش از ۵۵٪ مرگ‌ها را تشکیل دادند. به این تغییر الگو، <strong>گذار اپیدمیولوژیک</strong> می‌گویند.</p>
+          <div class="diagram-box">
+            <svg viewBox="0 0 520 150" width="500">
+              <rect x="20" y="20" width="210" height="110" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+              <text x="125" y="48" text-anchor="middle" font-weight="bold" fill="#6b21a8" font-size="14">سال ۱۹۰۰ (بیماری‌های عفونی)</text>
+              <text x="125" y="75" text-anchor="middle" fill="#3b0764" font-size="12">۱. پنومونی و آنفلوانزا</text>
+              <text x="125" y="96" text-anchor="middle" fill="#3b0764" font-size="12">۲. سل (توبرکولوز)</text>
+              <text x="125" y="117" text-anchor="middle" fill="#3b0764" font-size="12">۳. اسهال و انتریت</text>
+              <path d="M 240 75 L 280 75" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+              <rect x="290" y="20" width="210" height="110" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+              <text x="395" y="48" text-anchor="middle" font-weight="bold" fill="#9d174d" font-size="14">سال ۲۰۱۴ (بیماری‌های مزمن)</text>
+              <text x="395" y="75" text-anchor="middle" fill="#500724" font-size="12">۱. بیماری‌های قلبی</text>
+              <text x="395" y="96" text-anchor="middle" fill="#500724" font-size="12">۲. سرطان</text>
+              <text x="395" y="117" text-anchor="middle" fill="#500724" font-size="12">۳. بیماری مزمن تنفسی تحتانی</text>
+            </svg>
+            <div class="diagram-caption">نمودار مفهومی گذار اپیدمیولوژیک (شکل ۱-۲ کتاب)</div>
+          </div>
+          <p><strong>امید به زندگی:</strong> افزایش چشمگیر امید به زندگی در بدو تولد (به‌ویژه بین ۱۹۰۰ تا ۱۹۵۰) عمدتاً به دلیل کاهش مرگ‌ومیر شیرخواران و بیماری‌های دوران کودکی بوده است؛ در حالی که افزایش سال‌های باقیمانده عمر در سن ۶۵ سالگی بسیار اندک بوده است.</p>
+        `,
+        tutor: 'نکته کلیدی: عوامل خطرساز دو دسته‌اند: غیرقابل تعدیل (سن، جنس، نژاد) که برای شناسایی گروه‌های پرخطر مفیدند، و قابل تعدیل (سیگار، چاقی، رژیم غذایی) که هدف برنامه‌های پیشگیری هستند.'
+      },
+      {
+        id: 'ch1-3',
+        chapter: 'فصل ۱: مقدمه (صفحه ۱۸ تا ۳۶)',
+        title: '۳. سطوح پیشگیری و طبابت بالینی',
+        pages: 'ص ۲۲ تا ۲۴',
+        body: `
+          <table>
+            <thead>
+              <tr><th>سطح پیشگیری</th><th>تعریف</th><th>مثال</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>سطح اول (Primary)</strong></td><td>پیشگیری از بروز بیماری در فرد سالم</td><td>واکسیناسیون، ترک سیگار</td></tr>
+              <tr><td><strong>سطح دوم (Secondary)</strong></td><td>تشخیص زودرس در مرحله پیش‌بالینی</td><td>ماموگرافی، تست خون مخفی مدفوع</td></tr>
+              <tr><td><strong>سطح سوم (Tertiary)</strong></td><td>کاهش عوارض و ناتوانی پس از بروز علائم</td><td>توانبخشی و فیزیوتراپی پس از سکته مغزی</td></tr>
+            </tbody>
+          </table>
+          <p><strong>دو رویکرد پیشگیری:</strong> رویکرد <em>مبتنی بر جمعیت</em> (کم‌هزینه و غیرتهاجمی برای همه، مثل توصیه رژیم غذایی) و رویکرد <em>پرخطر</em> (پرهزینه‌تر و هدفمند برای گروه خاص، مثل غربالگری کلسترول در کودکان خانواده‌های پرخطر).</p>
+          <p><strong>اپیدمیولوژی و طبابت بالینی:</strong> تشخیص، پیش‌آگهی و انتخاب درمان در بالین همگی مبتنی بر داده‌های جمعیتی هستند (مثلاً علت فارنژیت در زیر ۲ سال معمولاً ویروسی، در ۴ تا ۷ سال استرپتوکوک گروه A و در نوجوانان مایکوپلاسما است).</p>
+        `,
+        tutor: 'غربالگری (Screening) همیشه در دسته «پیشگیری سطح دوم» قرار می‌گیرد، زیرا بیماری شروع شده اما هنوز علائم بالینی ظاهر نشده است.'
+      },
+      {
+        id: 'ch1-4',
+        chapter: 'فصل ۱: مقدمه (صفحه ۱۸ تا ۳۶)',
+        title: '۴. رویکرد اپیدمیولوژیک و مطالعه فلوراید',
+        pages: 'ص ۲۴ تا ۲۶',
+        body: `
+          <p>استدلال اپیدمیولوژیک دو مرحله دارد: ۱) تعیین وجود ارتباط بین مواجهه و بیماری، ۲) استنتاج اینکه آیا این ارتباط علت و معلولی (سببی) است یا خیر.</p>
+          <p><strong>مطالعه کینگستون و نیوبرگ:</strong> برای آزمون نقش فلوراید در پیشگیری از پوسیدگی دندان (شاخص DMF)، به آب شهر نیوبرگ فلوراید اضافه شد و پس از ۱۰ سال، شاخص DMF در تمام گروه‌های سنی نیوبرگ افت چشمگیری داشت. همچنین در شهر آنتیگو (ویسکانسین) پس از قطع فلوریداسیون، شاخص DMF دوباره افزایش یافت.</p>
+        `,
+        tutor: 'قبل از تفسیر هر تفاوت آماری بین دو منطقه، اولین سوال اپیدمیولوژیست این است: «آیا این تفاوت‌ها واقعی هستند یا ناشی از کیفیت متفاوت جمع‌آوری داده‌ها؟»'
+      },
+      {
+        id: 'ch1-5',
+        chapter: 'فصل ۱: مقدمه (صفحه ۱۸ تا ۳۶)',
+        title: '۵. سه پیشگام: سمل‌وایز، جنر و جان اسنو',
+        pages: 'ص ۲۶ تا ۳۳',
+        body: `
+          <ul>
+            <li><strong>ایگناز سمل‌وایز و تب نفاسی (۱۸۴۷):</strong> متوجه شد مرگ‌ومیر مادران در درمانگاه اول (پزشکان و دانشجویان که کالبدشکافی می‌کردند) بیش از دو برابر درمانگاه دوم (ماماها) است. با اجباری کردن شستشوی دست‌ها، مرگ‌ومیر از ۱۲/۲٪ به ۲/۴٪ کاهش یافت.</li>
+            <li><strong>ادوارد جنر و آبله (۱۷۹۶):</strong> بر اساس مشاهده ایمن بودن زنان شیردوش مبتلا به آبله گاوی، اولین واکسیناسیون را روی جیمز فیپس ۸ ساله انجام داد. آبله نهایتاً در سال ۱۹۸۰ توسط WHO ریشه‌کن شد.</li>
+            <li><strong>جان اسنو و وبا (۱۸۵۴):</strong> برخلاف نظریه میاسماتیک (ویلیام فار)، با «اپیدمیولوژی چرم کفش» ثابت کرد مرگ‌ومیر وبا در خانه‌های مصرف‌کننده آب شرکت ساوت‌وارک و واکس‌هال (۳۱۵ در ۱۰هزار خانه) بسیار بیشتر از شرکت لامبت (۳۸ در ۱۰هزار خانه) است.</li>
+          </ul>
+        `,
+        tutor: 'نکته طلایی مشترک هر سه دانشمند: هر سه نفر «پیش از کشف میکروب یا ویروس عامل بیماری» و صرفاً بر پایه داده‌های مشاهده‌ای، مداخلات پیشگیرانه بسیار موثری انجام دادند!'
+      },
+      {
+        id: 'ch1-6',
+        chapter: 'فصل ۱: مقدمه (صفحه ۱۸ تا ۳۶)',
+        title: '۶. نمودار ادوارد کس و یکپارچه‌سازی پیشگیری و درمان',
+        pages: 'ص ۳۳ تا ۳۶',
+        body: `
+          <p><strong>ادوارد کس (۱۹۷۱):</strong> نشان داد بخش عمده کاهش مرگ‌ومیر بیماری‌هایی مثل سیاه‌سرفه، دیفتری، مخملک، سل و تب روماتیسمی، <em>سال‌ها پیش از کشف واکسن یا آنتی‌بیوتیک</em> رخ داده است؛ یعنی عمدتاً به دلیل بهبود شرایط اجتماعی، بهداشتی، آب سالم و تغذیه.</p>
+          <p><strong>یکپارچه‌سازی پیشگیری و درمان:</strong> تضاد بین پیشگیری و درمان توهمی بیش نیست. امروزه داروهایی مثل ترووادا (درمان HIV) برای پیشگیری پیش از مواجهه (PrEP) نیز به کار می‌روند.</p>
+        `,
+        tutor: 'مراقب باشید هر کاهش مرگ‌ومیر در طول زمان را صرفاً به مداخلات پزشکی نسبت ندهید؛ تغییرات اجتماعی و بهداشتی نقش عظیمی دارند.'
+      },
+      {
+        id: 'ch2-1',
+        chapter: 'فصل ۲: پویش‌شناسی انتقال بیماری (صفحه ۳۷ تا ۵۹)',
+        title: '۱. مثلث اپیدمیولوژیک و راه‌های انتقال',
+        pages: 'ص ۳۷ تا ۳۹',
+        body: `
+          <p>بیماری نتیجه تعامل میان سه راس <strong>میزبان (Host)</strong>، <strong>عامل بیماری‌زا (Agent)</strong> و <strong>محیط (Environment)</strong> است و گاهی یک <strong>ناقل (Vector)</strong> مانند پشه یا کنه در مرکز این تعامل قرار دارد.</p>
+          <div class="diagram-box">
+            <svg viewBox="0 0 400 200" width="380">
+              <polygon points="200,25 50,175 350,175" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+              <line x1="200" y1="25" x2="200" y2="120" stroke="#64748b" stroke-dasharray="4"/>
+              <line x1="50" y1="175" x2="200" y2="120" stroke="#64748b" stroke-dasharray="4"/>
+              <line x1="350" y1="175" x2="200" y2="120" stroke="#64748b" stroke-dasharray="4"/>
+              <rect x="145" y="10" width="110" height="30" rx="6" fill="#1e3a8a"/>
+              <text x="200" y="30" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">میزبان (Host)</text>
+              <rect x="10" y="160" width="115" height="30" rx="6" fill="#0f766e"/>
+              <text x="67" y="180" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">عامل (Agent)</text>
+              <rect x="275" y="160" width="115" height="30" rx="6" fill="#b45309"/>
+              <text x="332" y="180" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">محیط (Env)</text>
+              <rect x="150" y="105" width="100" height="28" rx="6" fill="#dc2626"/>
+              <text x="200" y="124" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">ناقل (Vector)</text>
+            </svg>
+            <div class="diagram-caption">مثلث اپیدمیولوژیک بیماری (شکل ۲-۱ کتاب)</div>
+          </div>
+          <p><strong>روش‌های انتقال:</strong> ۱) <em>مستقیم</em> (تماس فرد به فرد)، ۲) <em>غیرمستقیم</em> از طریق ابزار مشترک (مواجهه منفرد، متعدد یا مداوم) یا ناقل.</p>
+        `,
+        tutor: 'مفاهیم این فصل فقط برای بیماری‌های عفونی نیست؛ برای بیماری‌های غیرعفونی (مثل سرطان ریه ناشی از دود سیگار) نیز کاملاً کاربرد دارد.'
+      },
+      {
+        id: 'ch2-2',
+        chapter: 'فصل ۲: پویش‌شناسی انتقال بیماری (صفحه ۳۷ تا ۵۹)',
+        title: '۲. مفهوم کوه یخ و انواع بیماری غیربالینی',
+        pages: 'ص ۳۹ تا ۴۱',
+        body: `
+          <p>در <strong>مفهوم کوه یخ (Iceberg Concept)</strong>، تنها بخش کوچکی از بیماری (بیماری بالینی با علائم) قابل مشاهده است و بخش عظیمی از موارد (عفونت‌های تحت‌بالینی و بدون علامت) زیر سطح آب پنهان هستند اما همچنان می‌توانند بیماری را منتقل کنند (مثل فلج اطفال و سل).</p>
+          <h3>۴ نوع بیماری غیربالینی (غیرآشکار):</h3>
+          <ul>
+            <li><strong>۱. پیش‌بالینی (Preclinical):</strong> هنوز علائم ندارد اما در حال پیشرفت به سمت بیماری بالینی است.</li>
+            <li><strong>۲. تحت‌بالینی (Subclinical):</strong> علائم ندارد و به سمت بالینی هم نمی‌رود (تشخیص با سرولوژی یا کشت).</li>
+            <li><strong>۳. دیرپا یا مزمن (Persistent):</strong> فرد از شر عفونت خلاص نمی‌شود و سال‌ها باقی می‌ماند.</li>
+            <li><strong>۴. نهفته (Latent):</strong> تکثیر فعال ارگانیسم وجود ندارد و فقط پیام ژنتیکی (پروویروس) در سلول هست.</li>
+          </ul>
+          <p><strong>حالت حامل (Carrier):</strong> فرد حامل ارگانیسم است و آن را منتقل می‌کند (معروف‌ترین مثال: تیفوئید ماری).</p>
+        `,
+        tutor: 'تفاوت طیف شدت بیماری‌ها: در سل (کلاس A) اکثر موارد غیرآشکارند؛ در سرخک (کلاس B) اکثر موارد بالینی متوسط‌اند؛ در هاری (کلاس C) تقریباً همه موارد درمان‌نشده کشنده‌اند.'
+      },
+      {
+        id: 'ch2-3',
+        chapter: 'فصل ۲: پویش‌شناسی انتقال بیماری (صفحه ۳۷ تا ۵۹)',
+        title: '۳. آندمیک، اپیدمیک، پاندمیک و همه‌گیری',
+        pages: 'ص ۴۱ تا ۴۴',
+        body: `
+          <ul>
+            <li><strong>آندمیک (Endemic):</strong> حضور دائمی و میزان بروز زمینه‌ای معمول یک بیماری در یک ناحیه جغرافیایی.</li>
+            <li><strong>اپیدمیک (Epidemic):</strong> وقوع گروهی از بیماری‌ها در یک اجتماع به میزانی واضحاً بیشتر از حد مورد انتظار معمول.</li>
+            <li><strong>پاندمیک (Pandemic):</strong> اپیدمی در سطح جهانی.</li>
+          </ul>
+          <p><strong>ویژگی‌های همه‌گیری با ابزار مشترک و مواجهه منفرد (مثل مسمومیت غذایی در یک مهمانی):</strong> ۱) انفجاری است، ۲) محدود به افراد مواجهه‌یافته است، ۳) موارد ثانویه به ندرت رخ می‌دهند.</p>
+        `,
+        tutor: 'در همه‌گیری‌های منتقله از راه غذا در آمریکا، نوروویروس (Norovirus) علت اصلی است و شیوع آن در کشتی‌های تفریحی بسیار مهم است.'
+      },
+      {
+        id: 'ch2-4',
+        chapter: 'فصل ۲: پویش‌شناسی انتقال بیماری (صفحه ۳۷ تا ۵۹)',
+        title: '۴. ایمنی جمعی (Herd Immunity)',
+        pages: 'ص ۴۴ تا ۴۶',
+        body: `
+          <p><strong>ایمنی جمعی</strong> به معنای مقاومت گروهی در برابر حمله بیماری است وقتی درصد بالایی از جمعیت ایمن باشند (احتمال برخورد فرد بیمار با فرد آسیب‌پذیر بسیار کم می‌شود). برای مثال در سرخک، حدود ۹۴٪ جمعیت باید ایمن باشند.</p>
+          <h3>شرایط ایجاد ایمنی جمعی:</h3>
+          <ul>
+            <li>میزبان عامل بیماری‌زا محدود به یک گونه منفرد (انسان) باشد و مخزن خارج از انسان وجود نداشته باشد.</li>
+            <li>انتقال نسبتاً مستقیم از فردی به فرد دیگر باشد.</li>
+            <li>عفونت یا واکسن ایمنی کامل القا کند.</li>
+            <li>اختلاط جمعیت به حالت تصادفی (Random Mixing) نزدیک باشد.</li>
+          </ul>
+          <p><strong>نکته پولیو:</strong> هم واکسن خوراکی (OPV با ایجاد ایمنی ثانویه) و هم واکسن تزریقی غیرفعال (IPV بدون ایمنی ثانویه) می‌توانند ایمنی جمعی ایجاد کنند.</p>
+        `,
+        tutor: 'تست پرتکرار: آیا IPV (واکسن غیرفعال پولیو) ایمنی جمعی ایجاد می‌کند؟ بله! با قطع زنجیره انتقال، حتی افراد واکسینه‌نشده را محافظت می‌کند.'
+      },
+      {
+        id: 'ch2-5',
+        chapter: 'فصل ۲: پویش‌شناسی انتقال بیماری (صفحه ۳۷ تا ۵۹)',
+        title: '۵. دوره کمون و منحنی اپیدمیک',
+        pages: 'ص ۴۶ تا ۵۰',
+        body: `
+          <p><strong>دوره کمون (Incubation Period):</strong> فاصله زمانی ورود عفونت به بدن تا شروع علائم بالینی (در بیماری‌های غیرعفونی به آن <em>دوره نهفتگی</em> یا Latency Period می‌گویند).</p>
+          <p><strong>منحنی اپیدمیک (Epidemic Curve):</strong> نمودار توزیع زمان‌های شروع بیماری است. در همه‌گیری با ابزار مشترک و مواجهه منفرد، این منحنی توزیع دوره‌های کمون را نشان می‌دهد و اگر نسبت به <em>لگاریتم زمان</em> رسم شود، به یک منحنی نرمال (زنگوله‌ای) تبدیل می‌شود.</p>
+          <p><strong>سه متغیر بحرانی:</strong> ۱) زمان مواجهه، ۲) زمان شروع بیماری، ۳) طول دوره کمون. با داشتن دو متغیر، سومی قابل محاسبه است.</p>
+        `,
+        tutor: 'واژه قرنطینه (Quarantine) از دوره توقیف ۴۰ روزه (Quarante giorni) کشتی‌ها در شهر راگوسا ایتالیا در سال ۱۳۷۷ برای مقابله با طاعون (مرگ سیاه) گرفته شده است.'
+      },
+      {
+        id: 'ch2-6',
+        chapter: 'فصل ۲: پویش‌شناسی انتقال بیماری (صفحه ۳۷ تا ۵۹)',
+        title: '۶. میزان حمله، جدول متقاطع و تحقیق همه‌گیری',
+        pages: 'ص ۵۰ تا ۵۸',
+        body: `
+          <p><strong>میزان حمله (Attack Rate):</strong> تعداد افراد در معرض خطر که بیمار می‌شوند تقسیم بر کل افراد در معرض خطر. (در واقع یک «نسبت» است نه میزان، چون زمان صراحتاً در آن ذکر نمی‌شود).</p>
+          <p><strong>میزان حمله ثانویه:</strong> میزان حمله در افراد آسیب‌پذیری که با مورد اولیه تماس داشته‌اند (برای سنجش انتقال فرد به فرد و همچنین بررسی تجمع خانوادگی بیماری‌های غیرعفونی).</p>
+          <h3>جدول متقاطع (Cross-tabulation) — مثال زندان میامی (۱۹۷۴):</h3>
+          <p>در همه‌گیری گلودرد استرپتوکوکی زندان، هم نوشابه و هم سالاد تخم‌مرغ با بیماری ارتباط داشتند. با جدول متقاطع مشخص شد چه در مصرف‌کنندگان نوشابه (۷۵/۶٪ در برابر ۲۶/۴٪) و چه در غیرمصرف‌کنندگان نوشابه (۸۰٪ در برابر ۲۵٪)، <strong>سالاد تخم‌مرغ</strong> عامل اصلی بوده است.</p>
+        `,
+        tutor: 'در جدول متقاطع، عاملی مقصر اصلی است که با ثابت نگه داشتن عامل دیگر، همچنان میزان حمله را به شدت افزایش دهد.'
+      },
+      {
+        id: 'ch2-quiz',
+        chapter: 'آزمون تعاملی پایان فصل ۲',
+        title: '📝 آزمون ۶ پرسش مروری فصل ۲ (ص ۵۸-۵۹)',
+        pages: 'ص ۵۸ تا ۵۹',
+        isQuiz: true
+      }
+    ];
+
+    const quizData = [
+      {
+        q: '۱. «آندمیک» به این معنا است که بیماری:',
+        opts: [
+          'همزمان تعداد زیادی از کشورها را درگیر می‌کند',
+          'الگوی فصلی از خود نشان می‌دهد',
+          'به وضوح بیشتر از مقدار مورد انتظار طبیعی رخ می‌دهد',
+          'دائماً در جمعیت‌های انسانی حضور دارد'
+        ],
+        ans: 3,
+        exp: 'آندمیک (Endemic) به معنای حضور دائمی و معمول بیماری در یک ناحیه جغرافیایی یا جمعیت است.'
+      },
+      {
+        q: '۲. در جدول گلودرد حاد (ص ۵۸-۵۹): از ۷۵ نفری که هم سالاد تخم‌مرغ و هم ماهی تن خورده‌اند، ۶۰ نفر بیمار شده‌اند. میزان حمله در این گروه چقدر است؟',
+        opts: ['۶۰/۷۵', '۷۰/۲۰۰', '۶۰/۱۳۵', '۶۰/۲۷۵'],
+        ans: 0,
+        exp: 'میزان حمله برابر است با تعداد بیماران در آن گروه (۶۰) تقسیم بر کل افراد آن گروه (۷۵)، یعنی ۶۰/۷۵ (۸۰٪).'
+      },
+      {
+        q: '۳. بر اساس جداول پرسش قبل (میزان حمله در خورندگان سالاد تخم‌مرغ بدون ماهی تن ۷۵/۱۰۰ و در خورندگان ماهی تن بدون سالاد ۷۰/۲۰۰ و در هیچ‌کدام ۱۵/۵۰)، کدام غذا مقصر اصلی است؟',
+        opts: ['فقط ماهی تن', 'فقط سالاد تخم‌مرغ', 'هم ماهی تن و هم سالاد تخم‌مرغ', 'نه ماهی تن و نه سالاد تخم‌مرغ'],
+        ans: 1,
+        exp: 'میزان حمله با خوردن سالاد تخم‌مرغ (۷۵٪ تا ۸۰٪) مستقل از ماهی تن به شدت بالا می‌رود، در حالی که خوردن ماهی تن به تنهایی تاثیر زیادی ندارد.'
+      },
+      {
+        q: '۴. ترسیم منحنی اپیدمیک در مطالعه همه‌گیری از چه جهتی مفید است؟',
+        opts: [
+          'تعیین نوع همه‌گیری (تک‌منبعی یا فرد به فرد)',
+          'نشان دادن وقوع ایمنی جمعی',
+          'تعیین میانه دوره کمون',
+          'گزینه‌های ۱ و ۳ هر دو صحیح هستند'
+        ],
+        ans: 3,
+        exp: 'منحنی اپیدمیک هم نوع همه‌گیری را مشخص می‌کند و هم در همه‌گیری تک‌منبعی به تخمین میانه دوره کمون کمک می‌کند.'
+      },
+      {
+        q: '۵. کدام یک از موارد زیر مشخصه یک همه‌گیری با ابزار مشترک و مواجهه منفرد محسوب می‌شود؟',
+        opts: [
+          'فراوان بودن موارد ثانویه',
+          'افزایش شدت با افزایش سن',
+          'انفجاری بودن',
+          'موارد بیماری شامل افراد بدون مواجهه هم می‌شود'
+        ],
+        ans: 2,
+        exp: 'همه‌گیری با ابزار مشترک و مواجهه منفرد، انفجاری است، محدود به افراد مواجهه‌یافته است و موارد ثانویه در آن نادرند.'
+      },
+      {
+        q: '۶. کدام یک از همه‌گیری‌های زیر را می‌توان یک «پاندمی» در نظر گرفت؟',
+        opts: ['ابولا', 'کروناویروس MERS-CoV', 'ویروس آنفلوانزای H1N1 (آنفلوانزای خوکی)', 'سرخک'],
+        ans: 2,
+        exp: 'آنفلوانزای H1N1 (۲۰۰۹) در سطح جهانی گسترش یافت و توسط WHO به عنوان پاندمی اعلام شد.'
+      }
+    ];
+
+    let currentId = lessons[0].id;
+
+    function renderNav() {
+      const container = document.getElementById('navContainer');
+      container.innerHTML = '';
+      let lastChapter = '';
+      lessons.forEach(item => {
+        if (item.chapter !== lastChapter) {
+          const ch = document.createElement('div');
+          ch.className = 'chapter-title';
+          ch.textContent = item.chapter;
+          container.appendChild(ch);
+          lastChapter = item.chapter;
+        }
+        const btn = document.createElement('button');
+        btn.className = 'nav-btn' + (item.id === currentId ? ' active' : '');
+        btn.textContent = item.title;
+        btn.onclick = () => {
+          currentId = item.id;
+          renderNav();
+          renderContent();
+          if (window.innerWidth <= 820) toggleSidebar();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderContent() {
+      const item = lessons.find(l => l.id === currentId);
+      const area = document.getElementById('contentArea');
+
+      if (item.isQuiz) {
+        let html = `<div class="card"><span class="badge">${item.pages}</span><h2>${item.title}</h2>`;
+        quizData.forEach((q, idx) => {
+          html += `<div class="quiz-item"><strong>${q.q}</strong>`;
+          q.opts.forEach((opt, oIdx) => {
+            html += `<button class="quiz-opt" onclick="checkAns(this, ${idx}, ${oIdx})">${opt}</button>`;
+          });
+          html += `<div class="quiz-exp" id="exp-${idx}">💡 ${q.exp}</div></div>`;
+        });
+        html += `</div>`;
+        area.innerHTML = html;
+      } else {
+        const savedHtml = localStorage.getItem('gordis_hl_' + item.id);
+        const bodyContent = savedHtml || item.body;
+        area.innerHTML = `
+          <div class="card">
+            <span class="badge">${item.chapter} | ${item.pages}</span>
+            <h2>${item.title}</h2>
+            <div id="lessonBody">${bodyContent}</div>
+            <div class="tutor-box">
+              <strong>💡 توضیح مفهومی و نکته امتحانی:</strong>
+              ${item.tutor}
+            </div>
+          </div>
+        `;
+      }
+
+      // Load Note
+      const noteInput = document.getElementById('noteInput');
+      noteInput.value = localStorage.getItem('gordis_note_' + item.id) || '';
+      document.getElementById('saveStatus').textContent = '';
+    }
+
+    function checkAns(btn, qIdx, oIdx) {
+      const parent = btn.parentElement;
+      const buttons = parent.querySelectorAll('.quiz-opt');
+      buttons.forEach(b => b.disabled = true);
+      if (oIdx === quizData[qIdx].ans) {
+        btn.classList.add('correct');
+      } else {
+        btn.classList.add('wrong');
+        buttons[quizData[qIdx].ans].classList.add('correct');
+      }
+      document.getElementById('exp-' + qIdx).style.display = 'block';
+    }
+
+    function highlightSelection(color) {
+      const sel = window.getSelection();
+      if (!sel.rangeCount || sel.isCollapsed) return alert('ابتدا بخشی از متن درس را با موس انتخاب کنید.');
+      const range = sel.getRangeAt(0);
+      const lessonBody = document.getElementById('lessonBody');
+      if (!lessonBody || !lessonBody.contains(range.commonAncestorContainer)) return;
+
+      const span = document.createElement('span');
+      span.style.backgroundColor = color;
+      span.style.borderRadius = '3px';
+      span.style.padding = '0 2px';
+      try {
+        range.surroundContents(span);
+        sel.removeAllRanges();
+        localStorage.setItem('gordis_hl_' + currentId, lessonBody.innerHTML);
+      } catch (e) {
+        alert('لطفاً متن را در محدوده یک پاراگراف انتخاب کنید.');
+      }
+    }
+
+    function clearHighlights() {
+      localStorage.removeItem('gordis_hl_' + currentId);
+      renderContent();
+    }
+
+    document.getElementById('noteInput').addEventListener('input', function () {
+      localStorage.setItem('gordis_note_' + currentId, this.value);
+      document.getElementById('saveStatus').textContent = '✓ ذخیره شد';
+    });
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    renderNav();
+    renderContent();
+  </script>
+</body>
+</html>
